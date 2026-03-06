@@ -23,7 +23,7 @@ path<-getwd()
 seqtab.nochim <- readRDS(file = paste(path, "/R_objects/06_seqtab.nochim.rds", sep=""))
 
 ## assign taxonomy
-taxa <- assignTaxonomy(seqtab.nochim, opt$database, multithread=TRUE, verbose=T)
+taxa <- assignTaxonomy(seqtab.nochim, opt$database, multithread=TRUE, verbose=T, tryRC = TRUE)
 
 ## get db_name to add onto output
 db_name <- basename(opt$database)
