@@ -4,7 +4,7 @@
 #SBATCH --output=06_derep_dada2_merge_remove_chimeras.log
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=2
+#SBATCH --cpus-per-task=10
 ##SBATCH -A molecolb
 ##SBATCH -p molecolb
 #SBATCH --mem-per-cpu=8GB
