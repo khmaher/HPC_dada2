@@ -95,7 +95,7 @@ fi
 
 # load R
 source ~/.bash_profile
-conda activate metabarcoding
+conda activate metabarcoding_new
 
 # Remove Ns
 ## build up arg string to pass to R script
