@@ -70,5 +70,5 @@ if [ "$marker" ]; then ARGS="$ARGS -C $marker"; fi
 
 ## load R and call Rscript
 source ~/.bash_profile
-conda activate metabarcoding
+conda activate metabarcoding_new
 Rscript $PWD/scripts/02_cutadapt.R $ARGS
