@@ -29,17 +29,29 @@ taxa <- assignTaxonomy(seqtab.nochim, opt$database, multithread=TRUE, verbose=T,
 db_name <- basename(opt$database)
 
 ## write out
-if (!is.null(opt$marker)){
-        write.table(taxa, file = paste(path, "/working_data/08_", opt$marker, "_assigned_taxonomy_", db_name, ".csv", sep=""))
-	email_plot_command <- paste("echo \"", opt$marker, "Taxonomy assignment\" | mail -s \"", opt$marker, "taxonomy assignment complete\" -a working_data/08_", opt$marker, "_assigned_taxonomy_", db_name, ".csv ", opt$email, sep="")
+library(emayili)
+
+if (!is.null(opt$marker)) {
+  csv_path <- paste0(path, "/working_data/08_", opt$marker, "_assigned_taxonomy_", db_name, ".csv")
+  subject_text <- paste(opt$marker, "taxonomy assignment complete")
+  body_text <- paste(opt$marker, "Taxonomy assignment")
+} else {
+  csv_path <- paste0(path, "/working_data/08_assigned_taxonomy_", db_name, ".csv")
+  subject_text <- "taxonomy assignment complete"
+  body_text <- "Taxonomy assignment"
 }
 
-if (is.null(opt$marker)){
-	write.table(taxa, file = paste(path, "/working_data/08_assigned_taxonomy_", db_name, ".csv", sep=""))
-	email_plot_command <- paste("echo \"Taxonomy assignment\" | mail -s \"taxonomy assignment complete\" -a working_data/08_assigned_taxonomy_", db_name, ".csv ", opt$email, sep="")
-}
+write.table(taxa, file = csv_path)
 
-system(email_plot_command)
+email_msg <- envelope(
+  to = opt$email,
+  from = "neoftraining@sheffield.ac.uk", 
+  subject = subject_text,
+  text = body_text
+) |> attachment(csv_path)
+
+smtp <- server(host = "mailhost.shef.ac.uk", port = 25)
+smtp(email_msg)
 
 ## write out R objects for use later
 saveRDS(taxa, file = paste(path, "/R_objects/08_taxa.rds", sep=""))
