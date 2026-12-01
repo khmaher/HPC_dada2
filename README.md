@@ -558,7 +558,7 @@
   zcat raw_data/sample.fastq.gz | head -n 400 | awk 'NR%4==0' | tr -d '\n' | od -An -vtu1 | tr -s ' ' '\n' | awk 'NF {q[$1-33]++} END {for (i in q) printf "Q%-2d: %d\n", i, q[i]}' | sort -n -k1.2
   ```
 
-  If your data was generated recently our output should look similar to the following quality encodings for Illumina [Miseq i100](https://knowledge.illumina.com/instrumentation/miseq-i100-series/instrumentation-miseq-i100-series-reference_material-list/000009540) and [NovaSeq X+](https://knowledge.illumina.com/instrumentation/general/instrumentation-general-reference_material-list/000008320). 
+  If your data was generated recently your output should look similar to the following quality encodings for Illumina [Miseq i100](https://knowledge.illumina.com/instrumentation/miseq-i100-series/instrumentation-miseq-i100-series-reference_material-list/000009540) and [NovaSeq X+](https://knowledge.illumina.com/instrumentation/general/instrumentation-general-reference_material-list/000008320). 
   
   Remember you are only looking at the quality encodings for a subset of data for one file so if you are missing one of the quality scores in your output from the command above that's fine, 
   it should hopefully still give you enough information to judge which binned quality scores to specify when taken with the Illumina provided examples in the links above.
