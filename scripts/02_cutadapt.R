@@ -128,14 +128,24 @@ post_trim_primer_counts <- rbind(FWD.ForwardReads = sapply(FWD.orients, primerHi
       REV.ForwardReads = sapply(REV.orients, primerHits, fn = fnFs.cut[[1]]), 
       REV.ReverseReads = sapply(REV.orients, primerHits, fn = fnRs.cut[[1]]))
 
-if (!is.null(opt$marker)){
-	write.table(post_trim_primer_counts, paste(path, "/working_data/02_", opt$marker, "post_trim_primer_counts.tsv", sep=""), col.names=NA)
-	email_command <- paste("echo \"", opt$marker, "Cutadapt is complete.\" | mail -s \"", opt$marker, "Cutadapt is complete.\"", opt$email, sep=" ")
-	system(email_command)
+# email upon completion
+
+library(emayili)
+
+if (!is.null(opt$marker)) {
+  write.table(post_trim_primer_counts, paste0(path, "/working_data/02_", opt$marker, "post_trim_primer_counts.tsv"), col.names = NA)
+  msg_text <- paste(opt$marker, "Cutadapt is complete.")
+} else {
+  write.table(post_trim_primer_counts, paste0(path, "/working_data/02_post_trim_primer_counts.tsv"), col.names = NA)
+  msg_text <- "Cutadapt is complete."
 }
 
-if (is.null(opt$marker)){
-	write.table(post_trim_primer_counts, paste(path, "/working_data/02_post_trim_primer_counts.tsv", sep=""), col.names=NA)
-	email_command <- paste("echo \"Cutadapt is complete.\" | mail -s \"Cutadapt is complete.\"", opt$email, sep=" ")
-	system(email_command)
-}
+email_msg <- envelope(
+  to = opt$email,
+  from = "kathryn.maher@sheffield.ac.uk", # Replace with your sender address
+  subject = msg_text,
+  text = msg_text
+)
+
+smtp <- server(host = "mailhost.shef.ac.uk", port = 25)
+smtp(email_msg)
