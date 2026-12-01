@@ -543,7 +543,7 @@
   We expect to see the observed points match up with the estimated line. We also expect to see the overall error rate decrease with increasing quality score.
   
   <br>
-  <font size="4"><b>8.3) Error modelling for continuous Phred quality score data </b></font>
+  <font size="4"><b>8.3) Error modelling for binned quality score data </b></font>
   <br>
   If your sequencing was run using a Illumina MiSeq i100 or a NovaSeq X/X+ your data will have binned quality scores. If you are not sure what quality bins
   are used on your machine please run the following code to find out, replacing `sample.fastq.gz` with one of your sample fastq.gz names.
