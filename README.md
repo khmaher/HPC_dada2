@@ -182,7 +182,7 @@
   You should work in the directory '/mnt/parscratch' on STANAGE as this allows shared access to your files
   and commands, useful for troubleshooting.
 
-  Check if you already have a directory in '/mnt/parscratch' by running the command exactly as it appears below.
+  Check if you already have a directory in '/mnt/parscratch' by running the command exactly as it appears below (IT might have already made you one).
 
   ```
   ls /mnt/parscratch/users/$USER
@@ -200,11 +200,11 @@
 
   Create new subdirectories to keep your scripts, data files, and R objects organised:
   ```
-  mkdir /mnt/parscratch/users/$USER/my_project
-  mkdir /mnt/parscratch/users/$USER/my_project/scripts
-  mkdir /mnt/parscratch/users/$USER/my_project/raw_data
-  mkdir /mnt/parscratch/users/$USER/my_project/working_data
-  mkdir /mnt/parscratch/users/$USER/my_project/R_objects
+  mkdir -p /mnt/parscratch/users/$USER/public/my_project
+  mkdir -p /mnt/parscratch/users/$USER/public/my_project/scripts
+  mkdir -p /mnt/parscratch/users/$USER/public/my_project/raw_data
+  mkdir -p /mnt/parscratch/users/$USER/public/my_project/working_data
+  mkdir -p /mnt/parscratch/users/$USER/public/my_project/R_objects
   ```
   <br>
   <font size="4"><b>3.2) Required data inputs</b></font>
