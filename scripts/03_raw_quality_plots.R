@@ -55,7 +55,7 @@ pdf_path <- if (!is.null(opt$marker)) {
 
 email_msg <- envelope(
   to = opt$email,
-  from = "kathryn.maher@sheffield.ac.uk",
+  from = "neoftraining@sheffield.ac.uk",
   subject = ifelse(!is.null(opt$marker), paste(opt$marker, "Pre_QC_quality_plots"), "Pre_QC_quality_plots"),
   text = "Pre_QC_quality_plots attached."
 ) |> attachment(pdf_path)
