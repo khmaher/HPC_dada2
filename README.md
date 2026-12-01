@@ -516,7 +516,16 @@
   For the dada2 error correction to run, dada2 must first model the error rates of the datasets using both the forward
   and reverse reads. Since each dataset is produced under unique conditions, it will also have a specific error-signature.
 
-  To run the error modelling and produce plots showing the estimated error rates submit the '05_run_generate_error_model.sh' script as shown below.
+  Runs produced on the newer sequencing runs (i.e. the MiSeq i100 or the NovaSeq X/X+) use different software and chemistry to older machines. 
+  This has changed the way quality scores are encoded in the fastq files. To be able to handle this we can pass the binned quality scores to the makeBinnedQualErrfun.
+  If you are not sure what sequencer was used for your data please talk to your sequencing company.
+
+  <br>
+  <font size="4"><b>8.2) Error modelling for continuous Phred quality score data </b></font>
+  <br>
+
+  To run the error modelling and produce plots showing the estimated error rates for older Illumina sequencer produced datasets submit the '05_run_generate_error_model.sh' script as shown 
+  below (if you have binned quality scores please see the section 8.3 below).
   <br><br>
   <b>The command line arguments you must supply are:</b><br>
   - an email address to receive a pdf of the error model plots (-E)
@@ -529,7 +538,37 @@
   The red line is the rate of substitution based on the quality score. The black line is the estimated error rate, and the black dots are the observed values.
 
   We expect to see the observed points match up with the estimated line. We also expect to see the overall error rate decrease with increasing quality score.
+  
+  <br>
+  <font size="4"><b>8.3) Error modelling for continuous Phred quality score data </b></font>
+  <br>
+  If your sequencing was run using a Illumina MiSeq i100 or a NovaSeq X/X+ your data will have binned quality scores. If you are not sure what quality bins
+  are used on your machine please run the following code to find out, replacing `sample.fastq.gz` with one of your sample fastq.gz names.
+  This command looks at what quality encodings are found in the first 100 sequences in the fastq file you specified.
+  
+  ```
+  zcat raw_data/sample.fastq.gz | head -n 400 | awk 'NR%4==0' | tr -d '\n' | od -An -vtu1 | tr -s ' ' '\n' | awk 'NF {q[$1-33]++} END {for (i in q) printf "Q%-2d: %d\n", i, q[i]}' | sort -n -k1.2
+  ```
 
+  If your data was generated recently our output should look similar to the following quality encodings for Illumina [Miseq i100](https://knowledge.illumina.com/instrumentation/miseq-i100-series/instrumentation-miseq-i100-series-reference_material-list/000009540) and [NovaSeq X+](https://knowledge.illumina.com/instrumentation/general/instrumentation-general-reference_material-list/000008320). 
+  Remember you are only looking at the quality encodings for a subset of data for one file so if you are missing one of the quality scores in your output from the command above that's fine, 
+  it should hopefully still give you enough information to judge which binned quality scores to specify when taken with the Illumina provided examples in the links above.
+
+  Now we know which quality bins were used for scoring our run we can pass these arguments to the following script '05_run_generate_error_model_binnedQscores.sh'. 
+  This script is run in a similar way to the one above except now we also pass it an argument containing our quality scores. 
+
+  <br><br>
+  <b>The command line arguments you must supply are:</b><br>
+  - an email address to receive a pdf of the error model plots (-E)
+  - a list of comma separated quality scores, this will be different depending on the sequencer and software version used to generate your data (-Q)
+
+  ```
+  sbatch scripts/05_run_generate_error_model_binnedQscores.sh -Q "0,9,23,38" -E user@university.ac.uk
+  ```
+  The data in the plots show the error rates for the possible type of transition (A being mis-detected as T, G being mis-detected as C, etc.).
+  The red line is the rate of substitution based on the quality score. The black line is the estimated error rate, and the black dots are the observed values.
+  These will look different to the error rate plots generated using continuous Phred quality score data. Upward curving arcs between quality bins are to be expected. 
+  
   </details>
   <br>
   <details><summary><font size="6"><b>9) Dereplicate reads, perform dada denoising, merge reads & remove chimeras</b></font></summary>
