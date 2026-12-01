@@ -67,7 +67,7 @@ if (!is.null(opt$marker)) {
 
 email_msg <- envelope(
   to = opt$email,
-  from = "kathryn.maher@sheffield.ac.uk", # Replace with your sender address
+  from = "neoftraining@sheffield.ac.uk", # Replace with your sender address
   subject = msg_text,
   text = msg_text
 ) |> attachment(pdf_path)
