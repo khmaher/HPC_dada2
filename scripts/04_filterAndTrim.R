@@ -91,12 +91,23 @@ plotQualityProfile(fnFs.filtN[1:2])
 plotQualityProfile(fnRs.filtN[1:2])
 dev.off()
 
-if (!is.null(opt$marker)){
-        email_plot_command <- paste("echo \"filterAndTrim is complete.\" | mail -s \"", opt$marker, "Post_QC_quality_plots\" -a ", paste("working_data/04_", opt$marker, "post_trim_quality_plots.pdf", sep=""), opt$email, sep=" ")
+## send email 
+library(emayili)
+
+if (!is.null(opt$marker)) {
+  pdf_path <- paste0("working_data/04_", opt$marker, "post_trim_quality_plots.pdf")
+  subject_text <- paste(opt$marker, "Post_QC_quality_plots")
+} else {
+  pdf_path <- "working_data/04_post_trim_quality_plots.pdf"
+  subject_text <- "Post_QC_quality_plots"
 }
 
-if (is.null(opt$marker)){
-        email_plot_command <- paste("echo \"filterAndTrim is complete.\" | mail -s \"Post_QC_quality_plots\" -a working_data/04_post_trim_quality_plots.pdf", opt$email, sep=" ")
-}
+email_msg <- envelope(
+  to = opt$email,
+  from = "kathryn.maher@sheffield.ac.uk", # Replace with your sender address
+  subject = subject_text,
+  text = "filterAndTrim is complete."
+) |> attachment(pdf_path)
 
-system(email_plot_command)
+smtp <- server(host = "mailhost.shef.ac.uk", port = 25)
+smtp(email_msg)
