@@ -547,6 +547,7 @@
   <br>
   If your sequencing was run using a Illumina MiSeq i100 or a NovaSeq X/X+ your data will have binned quality scores. If you are not sure what quality bins
   are used on your machine please run the following code to find out, replacing `sample.fastq.gz` with one of your sample fastq.gz names.
+  
   <br>
   This command looks at what quality encodings are found in the first 100 sequences in the fastq file you specified.
   <br>
