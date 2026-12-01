@@ -519,7 +519,7 @@
   For the dada2 error correction to run, dada2 must first model the error rates of the datasets using both the forward
   and reverse reads. Since each dataset is produced under unique conditions, it will also have a specific error-signature.
 
-  Runs produced on the newer sequencing runs (i.e. the MiSeq i100 or the NovaSeq X/X+) use different software and chemistry to older machines. 
+  Runs produced on newer Illumina sequencing machines (i.e. the MiSeq i100 or the NovaSeq X/X+) use different software and chemistry to older machines. 
   This has changed the way quality scores are encoded in the fastq files. To be able to handle this we can pass the binned quality scores to the makeBinnedQualErrfun.
   If you are not sure what sequencer was used for your data please talk to your sequencing company.
 
@@ -572,6 +572,7 @@
   ```
   The data in the plots show the error rates for the possible type of transition (A being mis-detected as T, G being mis-detected as C, etc.).
   The red line is the rate of substitution based on the quality score. The black line is the estimated error rate, and the black dots are the observed values.
+  
   These will look different to the error rate plots generated using continuous Phred quality score data. Upward curving arcs between quality bins are to be expected. 
   
   </details>
