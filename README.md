@@ -547,7 +547,7 @@
   <br>
   If your sequencing was run using a Illumina MiSeq i100 or a NovaSeq X/X+ your data will have binned quality scores. If you are not sure what quality bins
   are used on your machine please run the following code to find out, replacing `sample.fastq.gz` with one of your sample fastq.gz names.
-
+  <br>
   This command looks at what quality encodings are found in the first 100 sequences in the fastq file you specified.
   <br>
   ```
@@ -561,7 +561,6 @@
 
   Now we know which quality bins were used for scoring our run we can pass these arguments to the following script '05_run_generate_error_model_binnedQscores.sh'. 
   This script is run in a similar way to the one above except now we also pass it an argument containing our quality scores. 
-
   <br><br>
   <b>The command line arguments you must supply are:</b><br>
   - an email address to receive a pdf of the error model plots (-E)
