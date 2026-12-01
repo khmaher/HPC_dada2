@@ -512,6 +512,9 @@
   <br>
   <details><summary><font size="6"><b>8) Generate error model(s) and inspect plots</b></font></summary>
   <br>
+  <br>
+  <font size="4"><b>8.1) Error correction options</b></font>
+  <br>
 
   For the dada2 error correction to run, dada2 must first model the error rates of the datasets using both the forward
   and reverse reads. Since each dataset is produced under unique conditions, it will also have a specific error-signature.
@@ -544,13 +547,15 @@
   <br>
   If your sequencing was run using a Illumina MiSeq i100 or a NovaSeq X/X+ your data will have binned quality scores. If you are not sure what quality bins
   are used on your machine please run the following code to find out, replacing `sample.fastq.gz` with one of your sample fastq.gz names.
+
   This command looks at what quality encodings are found in the first 100 sequences in the fastq file you specified.
-  
+  <br>
   ```
   zcat raw_data/sample.fastq.gz | head -n 400 | awk 'NR%4==0' | tr -d '\n' | od -An -vtu1 | tr -s ' ' '\n' | awk 'NF {q[$1-33]++} END {for (i in q) printf "Q%-2d: %d\n", i, q[i]}' | sort -n -k1.2
   ```
 
   If your data was generated recently our output should look similar to the following quality encodings for Illumina [Miseq i100](https://knowledge.illumina.com/instrumentation/miseq-i100-series/instrumentation-miseq-i100-series-reference_material-list/000009540) and [NovaSeq X+](https://knowledge.illumina.com/instrumentation/general/instrumentation-general-reference_material-list/000008320). 
+  
   Remember you are only looking at the quality encodings for a subset of data for one file so if you are missing one of the quality scores in your output from the command above that's fine, 
   it should hopefully still give you enough information to judge which binned quality scores to specify when taken with the Illumina provided examples in the links above.
 
