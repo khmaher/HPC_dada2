@@ -67,11 +67,23 @@ plotErrors(errF, nominalQ = TRUE)
 plotErrors(errR, nominalQ = TRUE)
 dev.off()
 
-if (!is.null(opt$marker)){
-        email_plot_command <- paste("echo \"", opt$marker, "Error_rate_plots\" | mail -s \"", opt$marker, "Error_rate_plots\" -a ", paste("working_data/05_", opt$marker, "error_rate_plots.pdf", sep=""), opt$email, sep=" ")
+## send email
+library(emayili)
+
+if (!is.null(opt$marker)) {
+  pdf_path <- paste0("working_data/05_", opt$marker, "error_rate_plots.pdf")
+  msg_text <- paste(opt$marker, "Error_rate_plots")
+} else {
+  pdf_path <- "working_data/05_error_rate_plots.pdf"
+  msg_text <- "Error_rate_plots"
 }
 
-if (is.null(opt$marker)){
-        email_plot_command <- paste("echo \"Error_rate_plots\" | mail -s \"Error_rate_plots\" -a working_data/05_error_rate_plots.pdf", opt$email, sep=" ")
-}
-system(email_plot_command)
+email_msg <- envelope(
+  to = opt$email,
+  from = "neoftraining@sheffield.ac.uk", # Replace with your sender address
+  subject = msg_text,
+  text = msg_text
+) |> attachment(pdf_path)
+
+smtp <- server(host = "mailhost.shef.ac.uk", port = 25)
+smtp(email_msg)
