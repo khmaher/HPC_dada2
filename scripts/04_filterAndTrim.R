@@ -104,7 +104,7 @@ if (!is.null(opt$marker)) {
 
 email_msg <- envelope(
   to = opt$email,
-  from = "kathryn.maher@sheffield.ac.uk", # Replace with your sender address
+  from = "neoftraining@sheffield.ac.uk", # Replace with your sender address
   subject = subject_text,
   text = "filterAndTrim is complete."
 ) |> attachment(pdf_path)
