@@ -550,6 +550,7 @@
   <br>
   This command looks at what quality encodings are found in the first 100 sequences in the fastq file you specified.
   <br>
+
   ```
   zcat raw_data/sample.fastq.gz | head -n 400 | awk 'NR%4==0' | tr -d '\n' | od -An -vtu1 | tr -s ' ' '\n' | awk 'NF {q[$1-33]++} END {for (i in q) printf "Q%-2d: %d\n", i, q[i]}' | sort -n -k1.2
   ```
