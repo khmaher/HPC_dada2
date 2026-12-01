@@ -42,13 +42,22 @@ eval(parse(text = paste("filterAndTrim(fnFs, fnFs.filtN, fnRs, fnRs.filtN, maxN 
 saveRDS(fnFs.filtN, file = paste(path,"/R_objects/01_fnFs.filtN.rds",sep=""))
 saveRDS(fnRs.filtN, file = paste(path,"/R_objects/01_fnRs.filtN.rds",sep=""))
 
-if (!is.null(opt$marker)){
-	email_command <- paste("echo \"", opt$marker, "remove Ns is complete.\" | mail -s \"", opt$marker, "remove Ns is complete.\"", opt$email, sep=" ")
-	system(email_command)
+## send email
+
+library(emayili)
+
+msg_text <- if (!is.null(opt$marker)) {
+  paste(opt$marker, "remove Ns is complete.")
+} else {
+  "remove Ns is complete."
 }
 
-if (is.null(opt$marker)){
-	email_command <- paste("echo \"remove Ns is complete.\" | mail -s \"remove Ns is complete.\"", opt$email, sep=" ")
-        system(email_command)
-}
+email_msg <- envelope(
+  to = opt$email,
+  from = "kathryn.maher@sheffield.ac.uk", # Replace with your sender address
+  subject = msg_text,
+  text = msg_text
+)
 
+smtp <- server(host = "mailhost.shef.ac.uk", port = 25)
+smtp(email_msg)
