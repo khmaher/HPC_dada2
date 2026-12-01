@@ -43,12 +43,23 @@ plotQualityProfile(fnFs.cut[1:2])
 plotQualityProfile(fnRs.cut[1:2])
 dev.off()
 
-if (!is.null(opt$marker)){
-	email_plot_command <- paste("echo \"Pre_QC_quality_plots\" | mail -s \"", opt$marker, "Pre_QC_quality_plots\" -a ", paste("working_data/03_", opt$marker, "pre_trim_quality_plots.pdf", sep=""), opt$email, sep=" ")
+# email plot when complete
+
+library(emayili)
+
+pdf_path <- if (!is.null(opt$marker)) {
+  paste0("working_data/03_", opt$marker, "pre_trim_quality_plots.pdf")
+} else {
+  "working_data/03_pre_trim_quality_plots.pdf"
 }
 
-if (is.null(opt$marker)){
-	email_plot_command <- paste("echo \"Pre_QC_quality_plots\" | mail -s \"Pre_QC_quality_plots\" -a working_data/03_pre_trim_quality_plots.pdf", opt$email, sep=" ")
-}
+email_msg <- envelope(
+  to = opt$email,
+  from = "kathryn.maher@sheffield.ac.uk",
+  subject = ifelse(!is.null(opt$marker), paste(opt$marker, "Pre_QC_quality_plots"), "Pre_QC_quality_plots"),
+  text = "Pre_QC_quality_plots attached."
+) |> attachment(pdf_path)
 
-system(email_plot_command)
+# Replace host/port with your institution's SMTP relay (often requires no password inside the network)
+smtp <- server(host = "smtp.shef.ac.uk", port = 25) 
+smtp(email_msg)
