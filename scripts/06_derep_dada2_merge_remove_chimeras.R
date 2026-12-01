@@ -85,11 +85,22 @@ saveRDS(dadaRs, file = paste(path, "/R_objects/06_dadaRs.rds", sep=""))
 saveRDS(mergers, file = paste(path, "/R_objects/06_mergers.rds", sep=""))
 saveRDS(seqtab.nochim, file = paste(path, "/R_objects/06_seqtab.nochim.rds", sep=""))
 
-if (!is.null(opt$marker)){
-        email_plot_command <- paste("echo \"", opt$marker, "Dereplication_and_sample_inference_complete\" | mail -s \"", opt$marker, "Dereplication_and_sample_inference_complete\"", opt$email, sep=" ")
+## send email
+
+library(emayili)
+
+msg_text <- if (!is.null(opt$marker)) {
+  paste(opt$marker, "Dereplication_and_sample_inference_complete")
+} else {
+  "Dereplication_and_sample_inference_complete"
 }
 
-if (is.null(opt$marker)){
-	email_plot_command <- paste("echo \"Dereplication_and_sample_inference_complete\" | mail -s \"Dereplication_and_sample_inference_complete\"", opt$email, sep=" ")
-}
-system(email_plot_command)
+email_msg <- envelope(
+  to = opt$email,
+  from = "neoftraining@sheffield.ac.uk", # Replace with your sender address
+  subject = msg_text,
+  text = msg_text
+)
+
+smtp <- server(host = "mailhost.shef.ac.uk", port = 25)
+smtp(email_msg)
